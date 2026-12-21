@@ -1,0 +1,181 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.feed-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__header {
+    @include card(false);
+    padding: 20px;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+    }
+
+    &-row {
+      @include flex-between;
+      flex-direction: column;
+      gap: 16px;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+      }
+    }
+
+    &-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: $alfa-dark-text;
+      letter-spacing: -0.015em;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+    }
+
+    &-subtitle {
+      font-size: 13px;
+      color: $alfa-slate;
+      margin-top: 4px;
+      font-family: $font-sans;
+    }
+
+    &-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      button {
+        padding: 6px 14px;
+        border-radius: $radius-10;
+        font-size: 12px;
+        font-weight: 500;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+        border: 1px solid transparent;
+        background: $alfa-bg-muted;
+        color: $alfa-slate;
+        transition: all $transition-fast;
+        cursor: pointer;
+
+        &:hover {
+          color: $alfa-dark-text;
+          background: $alfa-border;
+        }
+
+        &.active {
+          background: $alfa-dark;
+          color: $alfa-white;
+        }
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__group-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: $alfa-muted;
+    text-transform: uppercase;
+    letter-spacing: 1.25px;
+    padding-left: 4px;
+    font-family: $font-sans;
+  }
+
+  &__item {
+    @include card(true);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform $transition-fast, box-shadow $transition-fast, border-color $transition-fast;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+    }
+
+    &:hover {
+      border-color: $alfa-border-hover;
+      box-shadow: $shadow-sm;
+    }
+
+    &-top {
+      @include flex-between;
+      gap: 12px;
+
+      @media (max-width: 480px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .title {
+        font-size: 15px;
+        font-weight: 500;
+        color: $alfa-dark-text;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+      }
+
+      .amount {
+        font-size: 14px;
+        font-weight: 500;
+        font-family: $font-styrene;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'ss01';
+        white-space: nowrap;
+      }
+    }
+
+    &-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: $alfa-muted;
+      font-family: $font-sans;
+    }
+
+    &-desc {
+      font-size: 13px;
+      color: $alfa-slate;
+      line-height: 1.5;
+      font-family: $font-sans;
+    }
+
+    &-badge {
+      background: $alfa-red-light;
+      color: $alfa-red;
+      border: 1px solid $alfa-red-border;
+      padding: 6px 12px;
+      border-radius: $radius-8;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    &-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid $alfa-border;
+      flex-wrap: wrap;
+
+      @media (max-width: 480px) {
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

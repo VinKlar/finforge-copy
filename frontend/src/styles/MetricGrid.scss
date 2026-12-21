@@ -1,0 +1,130 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__card {
+    @include card(true);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 120px;
+    transition: transform $transition-fast, box-shadow $transition-fast;
+
+    @media (min-width: 640px) {
+      padding: 20px 22px;
+      min-height: 130px;
+    }
+
+    &:hover {
+      box-shadow: $shadow-sm;
+    }
+
+    &--alert {
+      border: 1px solid $alfa-red-border;
+      background: #FFFDFD;
+    }
+
+    .card-header {
+      @include flex-between;
+      gap: 8px;
+
+      .card-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: $alfa-slate;
+      }
+
+      .card-meta {
+        font-size: 12px;
+        font-weight: 400;
+        color: $alfa-slate;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+      }
+    }
+
+    .card-amount {
+      font-size: 22px;
+      font-weight: 600;
+      font-family: $font-styrene;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'ss01';
+      color: $alfa-dark-text;
+      margin: 8px 0;
+      line-height: 1.15;
+
+      @media (min-width: 640px) {
+        font-size: 24px;
+        margin: 10px 0;
+      }
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 11.5px;
+      color: $alfa-slate;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+
+      .risk-summary {
+        flex: 1 1 auto;
+      }
+
+      .risk-action {
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: $radius-8;
+        padding: 8px 11px;
+        background: $alfa-dark-text;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity $transition-fast, transform $transition-fast;
+
+        @media (max-width: 480px) {
+          width: 100%;
+          text-align: center;
+          padding: 9px 12px;
+        }
+
+        &:hover {
+          opacity: .86;
+          transform: translateY(-1px);
+        }
+      }
+
+      .sub-item {
+        display: flex;
+        gap: 4px;
+
+        strong {
+          color: $alfa-dark-text;
+          font-variant-numeric: tabular-nums;
+        }
+      }
+    }
+
+    &--alert .risk-action {
+      background: $alfa-red;
+    }
+  }
+}

@@ -1,0 +1,328 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.solutions-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__header {
+    @include card(false);
+    padding: 20px;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+    }
+
+    &-row {
+      @include flex-between;
+      flex-direction: column;
+      gap: 16px;
+
+      @media (min-width: 1024px) {
+        flex-direction: row;
+      }
+    }
+
+    &-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: $alfa-dark-text;
+      letter-spacing: -0.015em;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+    }
+
+    &-subtitle {
+      font-size: 13px;
+      color: $alfa-slate;
+      margin-top: 4px;
+      max-width: 42rem;
+      font-family: $font-sans;
+    }
+
+    &-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      flex-wrap: wrap;
+
+      @media (max-width: 640px) {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        align-self: center;
+        flex-wrap: nowrap;
+      }
+    }
+
+    &-toggle {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      background: $alfa-bg-muted;
+      padding: 3px;
+      border-radius: $radius-10;
+      border: 1px solid transparent;
+      box-sizing: border-box;
+      flex-shrink: 0;
+
+      @media (max-width: 640px) {
+        width: 100%;
+      }
+
+      button {
+        flex: 1 1 0;
+        min-width: 180px;
+        height: 30px;
+        padding: 0 16px;
+        border-radius: $radius-8;
+        font-weight: 500;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+        font-size: 13px;
+        line-height: 1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition: all $transition-fast;
+        color: $alfa-slate;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+
+        @media (max-width: 640px) {
+          min-width: 0;
+          font-size: 12px;
+          padding: 0 8px;
+        }
+
+        &:hover {
+          color: $alfa-dark-text;
+        }
+
+        &.active {
+          background: $alfa-white;
+          color: $alfa-dark-text;
+          box-shadow: $shadow-xs;
+        }
+      }
+    }
+
+    &-btn-back {
+      height: 36px;
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: $radius-10;
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: $alfa-bg-muted;
+      color: $alfa-dark-text;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      transition: all $transition-fast;
+
+      @media (max-width: 640px) {
+        width: 100%;
+      }
+
+      &:hover {
+        background: $alfa-border;
+        color: $alfa-dark-text;
+      }
+
+      &:active {
+        background: $alfa-border-hover;
+        transform: scale(0.98);
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__product-card {
+    @include card(true);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+    }
+
+    &--recommended {
+      border-color: $alfa-red-border;
+    }
+
+    &-badge {
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: $alfa-red;
+      color: $alfa-white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: $radius-6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-family: $font-sans;
+      box-shadow: $shadow-xs;
+    }
+
+    &-meta {
+      @include flex-between;
+      font-size: 12px;
+      margin-top: 4px;
+
+      .type {
+        font-weight: 700;
+        color: $alfa-slate;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: 1px;
+        font-family: $font-sans;
+      }
+
+      .speed {
+        font-size: 12px;
+        font-weight: 500;
+        color: $alfa-green-dark;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+      }
+    }
+
+    &-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: $alfa-dark-text;
+      margin-top: 8px;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+    }
+
+    &-desc {
+      font-size: 13px;
+      color: $alfa-slate;
+      margin-top: 4px;
+      line-height: 1.5;
+      font-family: $font-sans;
+    }
+
+    &-params {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid $alfa-border;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+
+      .param-row {
+        @include flex-between;
+
+        .param-label {
+          color: $alfa-slate;
+          font-family: $font-sans;
+        }
+
+        .param-value {
+          font-family: $font-styrene;
+          font-variant-numeric: tabular-nums;
+          font-feature-settings: 'ss01';
+          font-weight: 500;
+          color: $alfa-dark-text;
+        }
+
+        &--highlight {
+          background: $alfa-red-light;
+          padding: 8px 10px;
+          border-radius: $radius-10;
+
+          .param-label {
+            font-weight: 500;
+            color: $alfa-red;
+          }
+
+          .param-value {
+            font-weight: 700;
+            color: $alfa-red;
+          }
+        }
+      }
+    }
+
+    &-footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid $alfa-border;
+
+      .btn-choose {
+        @include button-accent;
+        width: 100%;
+        min-height: 40px;
+        font-size: 13px;
+        border-radius: $radius-10;
+      }
+    }
+  }
+
+  &__calculator {
+    @include card(false);
+    padding: 20px;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+    }
+  }
+
+  &__consultation {
+    @include card(false);
+    padding: 20px;
+    background: $alfa-white;
+    @include flex-between;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (max-width: 640px) {
+      padding: 16px 14px;
+      align-items: stretch;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+    }
+  }
+}

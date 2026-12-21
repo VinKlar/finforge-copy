@@ -1,0 +1,418 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.payment-calendar {
+  @include card(true);
+  padding: 16px 14px;
+
+  @media (min-width: 640px) {
+    padding: 24px;
+  }
+
+  &__header {
+    @include flex-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid $alfa-border;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    @media (min-width: 640px) {
+      padding-bottom: 16px;
+      gap: 16px;
+    }
+
+    .title-group {
+      min-width: 0;
+
+      .title {
+        font-size: 15px;
+        font-weight: 600;
+        color: $alfa-dark-text;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+
+        @media (min-width: 640px) {
+          font-size: 16px;
+        }
+      }
+
+      .subtitle {
+        font-size: 11.5px;
+        color: $alfa-slate;
+        margin-top: 3px;
+        font-family: $font-sans;
+        line-height: 1.35;
+
+        @media (min-width: 640px) {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: space-between;
+
+      @media (min-width: 640px) {
+        width: auto;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .mode-toggle {
+        display: flex;
+        align-items: center;
+        background: $alfa-bg-muted;
+        padding: 3px;
+        border-radius: $radius-10;
+        font-size: 12px;
+
+        button {
+          padding: 5px 10px;
+          border-radius: $radius-8;
+          font-weight: 500;
+          font-family: $font-styrene;
+          font-feature-settings: 'ss01';
+          color: $alfa-slate;
+          transition: all $transition-fast;
+          cursor: pointer;
+          border: none;
+          background: transparent;
+
+          @media (min-width: 640px) {
+            padding: 5px 12px;
+          }
+
+          &:hover {
+            color: $alfa-dark-text;
+          }
+
+          &.active {
+            background: $alfa-white;
+            color: $alfa-dark-text;
+            font-weight: 600;
+            box-shadow: $shadow-xs;
+          }
+        }
+      }
+
+      .btn-add-payment {
+        height: 31px;
+        min-height: 31px;
+        padding: 0 10px;
+        font-size: 11.5px;
+        font-weight: 500;
+        border-radius: $radius-8;
+        background: $alfa-bg-muted;
+        color: $alfa-dark-text;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+        transition: all $transition-fast;
+
+        @media (min-width: 640px) {
+          padding: 0 12px;
+          font-size: 12px;
+        }
+
+        &:hover {
+          background: $alfa-border;
+        }
+
+        &:active {
+          background: $alfa-border-hover;
+          transform: scale(0.98);
+        }
+      }
+    }
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+    -webkit-overflow-scrolling: touch;
+    @include custom-scrollbar;
+
+    .payment-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 580px;
+
+      thead th {
+        padding: 8px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $alfa-muted;
+        border-bottom: 1px solid $alfa-border;
+        white-space: nowrap;
+
+        @media (min-width: 640px) {
+          padding: 10px 14px;
+        }
+      }
+
+      &__row {
+        border-bottom: 1px solid $alfa-border;
+        transition: background-color $transition-fast;
+
+        &:hover {
+          background-color: $alfa-bg-subtle;
+        }
+
+        td {
+          padding: 10px 10px;
+          vertical-align: middle;
+
+          @media (min-width: 640px) {
+            padding: 12px 14px;
+          }
+        }
+
+        .source-tag {
+          display: inline-block;
+          font-size: 11px;
+          color: $alfa-slate;
+          background: $alfa-bg;
+          padding: 2px 8px;
+          border-radius: $radius-6;
+          border: 1px solid $alfa-border;
+
+          &--fact {
+            color: #245ea8;
+            background: #eef6ff;
+            border-color: #c9ddf7;
+          }
+
+          &--potential {
+            color: #785b13;
+            background: #fff9e8;
+            border-color: #eadba8;
+          }
+        }
+
+        .status-tag {
+          display: inline-block;
+          font-size: 11px;
+          font-weight: 500;
+          padding: 2px 8px;
+          border-radius: $radius-6;
+          border: 1px solid $alfa-border;
+          white-space: nowrap;
+
+          &--planned {
+            color: $alfa-slate;
+            background: $alfa-bg;
+          }
+
+          &--due {
+            color: #8a5a00;
+            background: #fff4d6;
+            border-color: #f0d48a;
+          }
+
+          &--overdue {
+            color: $alfa-red;
+            background: #fde8e8;
+            border-color: #f5c2c0;
+          }
+
+          &--done {
+            color: #0f7a3a;
+            background: #e8f8ef;
+            border-color: #b7e4c7;
+          }
+
+          &--partial {
+            color: #245ea8;
+            background: #eef6ff;
+            border-color: #c9ddf7;
+          }
+        }
+
+        .btn-row-action {
+          font-size: 11px;
+          font-weight: 500;
+          font-family: $font-styrene;
+          font-feature-settings: 'ss01';
+          padding: 4px 8px;
+          border-radius: $radius-6;
+          border: 1px solid $alfa-border;
+          background: $alfa-white;
+          color: $alfa-dark-text;
+          cursor: pointer;
+          transition: all $transition-fast;
+          white-space: nowrap;
+
+          @media (min-width: 640px) {
+            padding: 4px 10px;
+          }
+
+          &:hover {
+            background: $alfa-bg;
+            border-color: $alfa-border-hover;
+          }
+
+          &--readonly,
+          &--readonly:hover {
+            color: $alfa-muted;
+            background: $alfa-bg-muted;
+            border-color: $alfa-border;
+            cursor: default;
+          }
+
+          &--active {
+            background: $alfa-green-light;
+            border-color: $alfa-green-border;
+            color: #01A53D;
+          }
+        }
+      }
+
+      &__peak-row {
+        border-bottom: 1px solid $alfa-border;
+
+        &.peak-danger {
+          background-color: #FFF5F5;
+          color: $alfa-dark-text;
+        }
+
+        &.peak-resolved {
+          background-color: #F0FDF4;
+          color: $alfa-dark-text;
+        }
+
+        td {
+          padding: 12px 10px;
+          vertical-align: middle;
+
+          @media (min-width: 640px) {
+            padding: 14px;
+          }
+        }
+
+        .btn-alfa-primary {
+          min-height: 30px;
+          padding: 0 10px;
+          font-size: 11.5px;
+          border-radius: $radius-8;
+          line-height: 1;
+
+          @media (min-width: 640px) {
+            padding: 0 12px;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: $alfa-muted;
+    padding-bottom: 8px;
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+
+    .day {
+      min-height: 48px;
+      padding: 4px;
+      background: $alfa-bg;
+      border: 1px solid $alfa-border;
+      border-radius: $radius-8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 11px;
+
+      @media (min-width: 640px) {
+        min-height: 54px;
+        padding: 6px;
+        font-size: 12px;
+      }
+
+      &.muted {
+        opacity: 0.35;
+      }
+
+      &.has-income {
+        border-color: $alfa-green-border;
+        background: $alfa-green-light;
+        small {
+          color: #01A53D;
+          font-weight: 600;
+          font-size: 9px;
+
+          @media (min-width: 640px) {
+            font-size: 10px;
+          }
+        }
+      }
+
+      &.has-expense {
+        border-color: $alfa-red-border;
+        background: $alfa-red-light;
+        small {
+          color: $alfa-red;
+          font-weight: 600;
+          font-size: 9px;
+
+          @media (min-width: 640px) {
+            font-size: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  &__footer {
+    @include flex-between;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid $alfa-border;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    @media (min-width: 640px) {
+      margin-top: 16px;
+      padding-top: 14px;
+      gap: 12px;
+    }
+
+    .btn-export {
+      font-size: 12px;
+      color: $alfa-slate;
+      cursor: pointer;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+      background: none;
+      border: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $alfa-dark-text;
+        text-decoration: underline;
+      }
+    }
+  }
+}

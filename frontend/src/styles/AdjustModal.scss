@@ -1,0 +1,140 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.adjust-modal-overlay {
+  @include modal-overlay;
+
+  .modal-window {
+    background: $alfa-white;
+    border-radius: $radius-24;
+    max-width: 540px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: $shadow-xl;
+    border: 1px solid $alfa-border;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    @include custom-scrollbar;
+
+    @media (max-width: 480px) {
+      padding: 16px;
+      border-radius: $radius-16;
+    }
+
+    .modal-header {
+      @include flex-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid $alfa-border;
+
+      .modal-title {
+        font-size: 16px;
+        font-weight: 500;
+        color: $alfa-dark-text;
+        font-family: $font-styrene;
+        font-feature-settings: 'ss01';
+      }
+
+      .btn-close {
+        color: $alfa-slate;
+        font-size: 18px;
+        line-height: 1;
+        font-weight: 400;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: $radius-6;
+        transition: color $transition-fast, background-color $transition-fast;
+
+        &:hover {
+          color: $alfa-dark-text;
+          background: $alfa-bg-muted;
+        }
+      }
+    }
+
+    .form-group {
+      margin-top: 16px;
+
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        color: $alfa-slate;
+        display: block;
+        margin-bottom: 6px;
+        font-family: $font-sans;
+      }
+
+      .form-input {
+        @include input-base;
+        width: 100%;
+      }
+
+      .operation-type-toggle {
+        display: flex;
+        background: $alfa-bg-muted;
+        padding: 3px;
+        border-radius: $radius-10;
+        gap: 3px;
+
+        button {
+          flex: 1;
+          padding: 8px;
+          border-radius: $radius-8;
+          font-size: 13px;
+          border: none;
+          background: transparent;
+          color: $alfa-slate;
+          cursor: pointer;
+          font-family: $font-styrene;
+          font-feature-settings: 'ss01';
+          font-weight: 500;
+          transition: all $transition-fast;
+
+          &.active {
+            background: $alfa-white;
+            color: $alfa-dark-text;
+            box-shadow: $shadow-xs;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid $alfa-border;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+
+      @media (max-width: 480px) {
+        flex-direction: column;
+      }
+
+      .btn-cancel {
+        @include button-secondary;
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 13px;
+
+        @media (max-width: 480px) {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .btn-submit {
+        @include button-accent;
+        min-height: 40px;
+        padding: 0 18px;
+        font-size: 13px;
+
+        @media (max-width: 480px) {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

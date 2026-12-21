@@ -1,0 +1,95 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.fin-app {
+  min-height: 100vh;
+  background-color: $alfa-bg;
+  color: $alfa-dark-text;
+  font-family: $font-styrene;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+
+  &__body {
+    transition: margin-left $transition-normal;
+    min-width: 0;
+
+    @media (min-width: 1024px) {
+      margin-left: 250px;
+    }
+  }
+
+  &__subnav {
+    background: $alfa-white;
+    border-bottom: 1px solid $alfa-border;
+    position: sticky;
+    top: 64px;
+    z-index: 30;
+
+    &-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      font-size: 14px;
+      -webkit-overflow-scrolling: touch;
+
+      @include custom-scrollbar;
+
+      @media (min-width: 640px) {
+        padding: 0 24px;
+        gap: 8px;
+      }
+    }
+
+    &-tab {
+      padding: 12px 10px;
+      white-space: nowrap;
+      transition: color $transition-fast, border-color $transition-fast;
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+      color: $alfa-slate;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+
+      @media (min-width: 640px) {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+
+      &:hover {
+        color: $alfa-dark-text;
+      }
+
+      &--active {
+        font-weight: 500;
+        color: $alfa-dark-text;
+        border-bottom-color: $alfa-red;
+      }
+    }
+  }
+
+  &__main {
+    flex: 1;
+    max-width: 1520px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+
+    @media (min-width: 640px) {
+      padding: 24px;
+      gap: 20px;
+    }
+  }
+}

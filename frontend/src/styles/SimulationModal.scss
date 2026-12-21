@@ -1,0 +1,624 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.simulation-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(14, 14, 16, 0.58);
+  backdrop-filter: blur(3px);
+
+  @media (min-width: 640px) {
+    padding: 24px;
+  }
+
+  &__card {
+    width: min(1060px, 100%);
+    max-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: $alfa-bg-subtle;
+    border-radius: $radius-16;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+
+    @media (min-width: 640px) {
+      max-height: calc(100vh - 48px);
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 18px 14px;
+    background: $alfa-white;
+    border-bottom: 1px solid $alfa-border;
+
+    @media (min-width: 640px) {
+      padding: 22px 26px 18px;
+    }
+
+
+    h2 {
+      margin: 0 0 5px;
+      font-size: 18px;
+      color: $alfa-dark-text;
+
+      @media (min-width: 640px) {
+        font-size: 24px;
+      }
+    }
+
+    span {
+      color: $alfa-muted;
+      font-size: 12px;
+
+      @media (min-width: 640px) {
+        font-size: 13px;
+      }
+    }
+
+    > button {
+      align-self: flex-start;
+      border: 0;
+      background: transparent;
+      color: $alfa-muted;
+      font-size: 30px;
+      cursor: pointer;
+      line-height: 1;
+
+      &:hover {
+        color: $alfa-dark-text;
+      }
+    }
+  }
+
+  &__body {
+    padding: 16px 18px;
+    overflow: auto;
+    @include custom-scrollbar;
+
+    @media (min-width: 640px) {
+      padding: 20px 26px;
+    }
+  }
+
+  &__state {
+    padding: 48px 16px;
+    color: $alfa-muted;
+    text-align: center;
+
+    @media (min-width: 640px) {
+      padding: 80px;
+    }
+  }
+
+  &__error {
+    color: $alfa-negative;
+    font-size: 12px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 12px 18px;
+    background: $alfa-white;
+    border-top: 1px solid $alfa-border;
+    flex-wrap: wrap;
+
+    @media (min-width: 640px) {
+      padding: 15px 26px;
+    }
+
+    button {
+      border: 0;
+      border-radius: $radius-8;
+      padding: 10px 14px;
+      background: $alfa-dark;
+      color: $alfa-white;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+
+      @media (min-width: 640px) {
+        padding: 11px 16px;
+        font-size: 13px;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+
+      &.is-secondary {
+        border: 1px solid $alfa-border;
+        background: $alfa-white;
+        color: $alfa-dark-text;
+
+        &:hover {
+          background: $alfa-bg-subtle;
+        }
+      }
+    }
+  }
+}
+
+.simulation-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 16px;
+  padding: 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: $alfa-bg-muted;
+  border-radius: $radius-10;
+
+  button {
+    flex: 1;
+    min-width: max-content;
+    border: 0;
+    border-radius: $radius-8;
+    padding: 9px 13px;
+    background: transparent;
+    color: $alfa-slate;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    &.is-active {
+      background: $alfa-white;
+      color: $alfa-dark-text;
+      font-weight: 600;
+      box-shadow: $shadow-xs;
+    }
+  }
+}
+
+.simulation-mode {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 3px;
+  background: $alfa-white;
+  border: 1px solid $alfa-border;
+  border-radius: $radius-10;
+
+  button {
+    border: 0;
+    border-radius: $radius-8;
+    padding: 8px 12px;
+    background: transparent;
+    color: $alfa-muted;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &.is-active {
+      background: $alfa-dark;
+      color: $alfa-white;
+    }
+  }
+}
+
+.simulation-clock {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: $alfa-dark;
+  color: $alfa-white;
+  border-radius: $radius-10;
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr auto;
+    padding: 13px 16px;
+  }
+
+  strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  span {
+    display: block;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 10px;
+  }
+
+  label {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+
+    input,
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: $radius-8;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 11px;
+    }
+
+    input {
+      background: $alfa-white;
+      color: $alfa-dark-text;
+      flex: 1;
+    }
+
+    button {
+      background: $alfa-red;
+      color: $alfa-white;
+      font-weight: 650;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.55;
+      }
+    }
+  }
+
+  small {
+    grid-column: 1 / -1;
+    color: $alfa-green;
+    font-size: 10px;
+  }
+}
+
+.simulation-risk {
+  margin-bottom: 14px;
+  padding: 13px 14px;
+  background: $alfa-white;
+  border: 1px solid $alfa-border;
+  border-radius: $radius-10;
+
+  @media (min-width: 640px) {
+    padding: 15px 16px;
+  }
+
+  &__heading {
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      font-size: 13px;
+    }
+
+    span {
+      margin-top: 3px;
+      color: $alfa-muted;
+      font-size: 10px;
+    }
+  }
+
+  &__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 12px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    button {
+      min-height: 54px;
+      padding: 8px;
+      border: 1px solid $alfa-border;
+      border-radius: $radius-8;
+      background: $alfa-bg-subtle;
+      color: $alfa-dark-text;
+      font: inherit;
+      cursor: pointer;
+
+      strong,
+      small {
+        display: block;
+      }
+
+      strong {
+        font-size: 10px;
+      }
+
+      small {
+        margin-top: 4px;
+        color: $alfa-muted;
+        font-size: 8px;
+      }
+
+      &:hover {
+        border-color: $alfa-dark;
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      &.is-normal {
+        background: $alfa-dark;
+        color: $alfa-white;
+
+        small {
+          color: rgba(255, 255, 255, 0.65);
+        }
+      }
+    }
+  }
+
+  p {
+    margin: 9px 0 0;
+    color: $alfa-green-press;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.simulation-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: stretch;
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr);
+  }
+
+  &.is-bank-only {
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 640px) {
+      grid-template-columns: minmax(320px, 520px);
+      justify-content: center;
+    }
+  }
+}
+
+.simulation-operation {
+  position: relative;
+  padding: 16px;
+  background: $alfa-white;
+  border: 1px solid $alfa-border;
+  border-radius: $radius-16;
+
+  @media (min-width: 640px) {
+    padding: 18px;
+  }
+
+  &--potential {
+    border-color: #eadba8;
+    background: #fffdf5;
+  }
+
+  &--bank {
+    border-color: #c9ddf7;
+    background: #f7faff;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    span {
+      color: $alfa-muted;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    b {
+      font-size: 11px;
+      color: $alfa-dark-text;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+    color: $alfa-slate;
+    font-size: 11px;
+
+    input {
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 10px;
+      border: 1px solid $alfa-border;
+      border-radius: $radius-8;
+      background: $alfa-white;
+      color: $alfa-dark-text;
+      font: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+
+      &:focus {
+        border-color: $alfa-dark;
+        outline: 0;
+      }
+    }
+  }
+
+  .simulation-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  dl {
+    margin: 0 0 10px;
+    display: grid;
+    gap: 8px;
+
+    div {
+      padding: 6px 0;
+      border-bottom: 1px dashed $alfa-border;
+    }
+
+    dt {
+      color: $alfa-muted;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: $alfa-dark-text;
+
+      input {
+        width: 100%;
+        margin-top: 3px;
+        padding: 6px 8px;
+        border: 1px solid $alfa-border;
+        border-radius: $radius-6;
+        background: $alfa-white;
+        color: $alfa-dark-text;
+        font: inherit;
+        font-size: 12px;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  &__amount {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: $alfa-dark-text;
+    font-family: $font-styrene;
+    font-feature-settings: 'ss01';
+    font-variant-numeric: tabular-nums;
+
+    &.is-positive {
+      color: $alfa-green-press;
+    }
+  }
+}
+
+.simulation-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $alfa-muted;
+
+  span {
+    font-size: 22px;
+  }
+
+  small {
+    font-size: 9px;
+  }
+}
+
+.simulation-rules {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: $alfa-white;
+  border: 1px solid $alfa-border;
+  border-radius: $radius-10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+
+  strong {
+    color: $alfa-dark-text;
+  }
+
+  span {
+    padding: 2px 7px;
+    border-radius: $radius-4;
+    background: $alfa-bg-muted;
+    color: $alfa-slate;
+  }
+}
+
+.simulation-toggle {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+
+  input {
+    margin-top: 3px;
+    accent-color: $alfa-dark;
+  }
+
+  span {
+    strong {
+      display: block;
+      font-size: 12px;
+      color: $alfa-dark-text;
+    }
+
+    small {
+      display: block;
+      margin-top: 2px;
+      color: $alfa-muted;
+      font-size: 10px;
+    }
+  }
+}
+
+.simulation-result {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: $radius-10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  &.is-success {
+    background: #e8f8ef;
+    border: 1px solid #b8ebca;
+    color: #01a53d;
+  }
+
+  &.is-review {
+    background: #fff8e8;
+    border: 1px solid #ebd9a8;
+    color: #946800;
+  }
+
+  strong {
+    display: block;
+    font-size: 12px;
+  }
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: inherit;
+  }
+
+  button {
+    border: 0;
+    border-radius: $radius-6;
+    padding: 7px 12px;
+    background: $alfa-dark;
+    color: $alfa-white;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+}

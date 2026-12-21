@@ -1,0 +1,155 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 250px;
+  padding: 20px 14px 18px;
+  background: $alfa-white;
+  color: $alfa-dark-text;
+  @include flex-column;
+  z-index: 50;
+  border-right: 1px solid $alfa-border;
+  overflow-y: auto;
+  @include custom-scrollbar;
+
+  @media (max-width: 1023px) {
+    display: none;
+  }
+
+  .sidebar-logo-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 6px 18px;
+    border-bottom: 1px solid $alfa-border;
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: $radius-10;
+      background: $alfa-red;
+      color: $alfa-white;
+      @include flex-center;
+      box-shadow: 0 4px 12px rgba(239, 49, 36, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: $alfa-dark-text;
+      letter-spacing: -0.02em;
+      font-family: $font-styrene;
+      font-feature-settings: 'ss01';
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: $alfa-slate;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+    }
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 16px;
+    flex: 1;
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: $alfa-muted;
+      padding: 6px 12px;
+    }
+
+    .nav-tools-divider {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid $alfa-border;
+    }
+
+    .sidebar-company-card {
+      margin: 4px 6px;
+      padding: 10px 12px;
+      background: $alfa-bg;
+      border: 1px solid $alfa-border;
+      border-radius: $radius-10;
+
+      .company-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: $alfa-dark-text;
+      }
+
+      .company-sub {
+        font-size: 11px;
+        color: $alfa-slate;
+        font-family: $font-num;
+        margin-top: 2px;
+      }
+
+      .company-status {
+        margin-top: 4px;
+        font-size: 11px;
+        color: $alfa-slate;
+      }
+    }
+  }
+
+  .sidebar-nav-btn {
+    @include flex-between;
+    gap: 10px;
+    width: 100%;
+    color: $alfa-slate;
+    padding: 9px 12px;
+    border-radius: $radius-10;
+    font-weight: 500;
+    font-size: 13.5px;
+    font-family: $font-styrene;
+    font-feature-settings: 'ss01';
+    transition: all $transition-fast;
+    cursor: pointer;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+
+    &:hover {
+      background: $alfa-bg;
+      color: $alfa-dark-text;
+    }
+
+    &.tab-active {
+      background: #FEECEB;
+      color: $alfa-red;
+      font-weight: 600;
+    }
+
+    .badge-num {
+      padding: 1px 6px;
+      border-radius: $radius-6;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: $font-num;
+      background: $alfa-border;
+      color: $alfa-slate;
+
+      &--red {
+        background: $alfa-red;
+        color: $alfa-white;
+        border-radius: $radius-full;
+        min-width: 18px;
+        text-align: center;
+      }
+    }
+  }
+}

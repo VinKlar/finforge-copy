@@ -1,0 +1,237 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Styrene UI';
+  src: url('/fonts/styrene-ui_regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene UI';
+  src: url('/fonts/styrene-ui_medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene UI';
+  src: url('/fonts/styrene-ui_bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Styrene A';
+  src: url('/fonts/styrene-ui_bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+
+  --color-light-accent-primary: #{$alfa-red};
+  --color-light-accent-primary-hover: #{$alfa-red-hover};
+  --color-light-accent-primary-press: #{$alfa-red-active};
+  --color-light-accent-secondary: #{$alfa-dark};
+  --color-light-accent-secondary-hover: #{$alfa-dark-hover};
+  --color-light-accent-secondary-press: #{$alfa-dark-press};
+
+  --color-light-base-bg-primary: #{$alfa-white};
+  --color-light-base-bg-secondary: #{$alfa-bg};
+
+  --color-light-neutral-0: #{$alfa-white};
+  --color-light-neutral-100: #{$alfa-bg};
+  --color-light-neutral-200: #{$alfa-bg-muted};
+  --color-light-neutral-300: #{$alfa-border};
+  --color-light-neutral-400: #{$alfa-border-hover};
+  --color-light-neutral-500: #{$alfa-border-strong};
+  --color-light-neutral-700: #{$alfa-muted};
+  --color-light-neutral-900: #{$alfa-slate};
+  --color-light-neutral-1300: #{$alfa-dark};
+  --color-light-neutral-1500: #{$alfa-dark-text};
+
+  --color-light-status-positive: #{$alfa-green};
+  --color-light-status-positive-inverted: #{$alfa-green-dark};
+  --color-light-status-muted-positive: #{$alfa-green-light};
+  --color-light-status-attention: #{$alfa-orange};
+  --color-light-status-muted-attention: #{$alfa-orange-light};
+  --color-light-status-negative: #{$alfa-negative};
+  --color-light-status-muted-negative: #{$alfa-negative-light};
+  --color-light-status-info: #{$alfa-blue};
+  --color-light-status-muted-info: #{$alfa-blue-light};
+
+  --border-radius-0: #{$radius-0};
+  --border-radius-2: #{$radius-2};
+  --border-radius-4: #{$radius-4};
+  --border-radius-6: #{$radius-6};
+  --border-radius-8: #{$radius-8};
+  --border-radius-10: #{$radius-10};
+  --border-radius-12: #{$radius-12};
+  --border-radius-14: #{$radius-14};
+  --border-radius-16: #{$radius-16};
+  --border-radius-20: #{$radius-20};
+  --border-radius-24: #{$radius-24};
+  --border-radius-32: #{$radius-32};
+  --border-radius-pill: #{$radius-full};
+  --border-radius-circle: #{$radius-circle};
+  --modal-border-radius: #{$radius-24};
+  --plate-rounded-border-radius-desktop: #{$radius-16};
+
+  --shadow-xs: #{$shadow-xs};
+  --shadow-s: #{$shadow-sm};
+  --shadow-m: #{$shadow-md};
+  --shadow-l: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+
+  --font-family-system: #{$font-sans};
+  --font-family-styrene: #{$font-styrene};
+}
+
+html, body, button, input, optgroup, select, textarea {
+  font-family: var(--font-family-styrene);
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family-styrene);
+  background-color: var(--color-light-base-bg-secondary);
+  color: var(--color-light-neutral-1500);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-family-styrene);
+  font-weight: 500;
+  font-feature-settings: 'ss01';
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-num {
+  font-family: var(--font-family-styrene);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'ss01';
+}
+
+.alfa-card {
+  @include card(true);
+}
+
+.btn-alfa-accent {
+  @include button-accent;
+}
+
+.btn-alfa-primary {
+  @include button-primary;
+}
+
+.btn-alfa-secondary {
+  @include button-secondary;
+}
+
+.btn-alfa-outlined {
+  @include button-outlined;
+}
+
+.btn-alfa-text {
+  @include button-text;
+}
+
+.input-alfa {
+  @include input-base;
+}
+
+.alfa-plate {
+  @include plate('common');
+  
+  &--positive {
+    @include plate('positive');
+  }
+  &--negative {
+    @include plate('negative');
+  }
+  &--attention {
+    @include plate('attention');
+  }
+  &--info {
+    @include plate('info');
+  }
+}
+
+.alfa-status-badge {
+  @include status-badge('neutral', 24px);
+
+  &--positive {
+    @include status-badge('positive', 24px);
+  }
+  &--negative {
+    @include status-badge('negative', 24px);
+  }
+  &--attention {
+    @include status-badge('attention', 24px);
+  }
+  &--info {
+    @include status-badge('info', 24px);
+  }
+}
+
+.alfa-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: $radius-full;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  background: $alfa-border;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $alfa-white;
+    border: 3px solid $alfa-red;
+    box-shadow: $shadow-xs;
+    cursor: pointer;
+    transition: transform $transition-fast cubic-bezier(0.16, 1, 0.3, 1), box-shadow $transition-fast ease;
+
+    &:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 4px rgba(239, 49, 36, 0.15);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $alfa-white;
+    border: 3px solid $alfa-red;
+    box-shadow: $shadow-xs;
+    cursor: pointer;
+  }
+}
+
+.alfa-fundament {
+  @include alfa-fundament;
+}
